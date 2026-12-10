@@ -1,5 +1,3 @@
-# 2026-12-11 claude - tusb.h is TinyUSB's public entry point; don't suggest replacing it with its internal headers.
+# 2026-12-11 claude - don't warn about unused includes; umbrella headers like tusb.h and stm32g4xx.h are the intended API.
 Diagnostics:
-  Includes:
-    IgnoreHeader:
-      - tusb\.h
+  UnusedIncludes: None
