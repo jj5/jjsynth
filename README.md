@@ -18,7 +18,7 @@ I made some notes over here: https://www.jj5.net/wiki/Crustacean_Chirpy_Chip_Cha
 
 This is the hardware that we use:
 
-- [WeAct STM32G431CBT6](https://www.aliexpress.com/item/1005011867512663.html)
+- [WeAct STM32G431CB](https://www.aliexpress.com/item/1005011867512663.html)
 - [WeAct Mini Debugger STLink V2.1](https://www.aliexpress.com/item/1005005303809188.html)
 - [XH-M802 Stereo Tone Board](https://www.aliexpress.com/item/1005013713566739.html)
 - [XH-A157 PAM8403 Stereo Audio Amplifier](https://www.aliexpress.com/item/1005011851498125.html)
@@ -31,7 +31,7 @@ This is the hardware that we use:
 
 | Part                         | Connection                                                                 |
 | ---------------------------- | -------------------------------------------------------------------------- |
-| WeAct STM32G431CBU6          | USB-C to the computer (power and MIDI)                                     |
+| WeAct STM32G431CB            | USB-C to the computer (power and MIDI)                                     |
 | ST-Link/V2.1 "Mini Debugger" | SWDIO, SWCLK, GND to the board's SWD header (flashing and debugging)       |
 | Left audio                   | PA4 (labelled A4), through a 0.47 µF DC blocking capacitor, yellow wire    |
 | Right audio                  | PA5 (labelled A5), through a 0.47 µF DC blocking capacitor, red wire       |
