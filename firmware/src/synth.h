@@ -14,8 +14,15 @@ void synth_program_change(uint8_t channel, uint8_t program);
 // Bend is -8192..8191, 0 is centre
 void synth_pitch_bend(uint8_t channel, int16_t bend);
 
-// Silence everything (USB disconnect, host suspend)
+// Set up tables and channel defaults; call before audio_init()
+void synth_init(void);
+
+// Render frames of stereo audio packed for the DAC: left in bits 11:0,
+// right in bits 27:16. Called from the audio DMA interrupt.
+void synth_render(uint32_t *out, unsigned frames);
+
+// Silence everything and reset controllers (USB disconnect, host suspend)
 void synth_reset(void);
 
-// True while any note is held
+// True while any voice is sounding
 bool synth_active(void);

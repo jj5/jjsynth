@@ -27,6 +27,7 @@ set(APP_SOURCES
   src/usb_descriptors.c
   src/midi.c
   src/synth.c
+  src/audio.c
 )
 
 add_executable(jjsynth.elf
@@ -64,6 +65,7 @@ target_link_options(jjsynth.elf PRIVATE
   -Wl,-Map=jjsynth.map,--cref
   -Wl,--print-memory-usage
 )
+target_link_libraries(jjsynth.elf PRIVATE m)
 set_target_properties(jjsynth.elf PROPERTIES LINK_DEPENDS ${LINKER_SCRIPT})
 
 add_custom_command(TARGET jjsynth.elf POST_BUILD

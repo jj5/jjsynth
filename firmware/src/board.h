@@ -9,6 +9,7 @@
 #define LED_PORT GPIOC
 #define LED_PIN  6
 
-// Onboard user button, reads high when pressed
+// Onboard user button to 3V3, reads high when pressed; needs the internal
+// pull-down
 #define KEY_PORT GPIOC
 #define KEY_PIN  13
