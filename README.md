@@ -1,6 +1,7 @@
 # jjsynth
 
 A USB midi synth. This is my solution for the [Crustacean Chirpy Chip Challenge](https://pulham.info/cccc.html).
+I made some notes over here: https://www.jj5.net/wiki/Crustacean_Chirpy_Chip_Challenge
 
 jjsynth is firmware for a WeAct STM32G431CBU6 core board. Plug it into a computer and it shows up as a
 class-compliant USB MIDI device called "jjsynth" (no driver needed). It plays the MIDI it receives through a
