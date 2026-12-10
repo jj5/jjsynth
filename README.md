@@ -12,6 +12,16 @@ bin/flash.sh    # build and flash over the ST-Link
 bin/play.sh     # play midi/eye-of-the-tiger.mid on the synth
 ```
 
+## Shopping list
+
+- [WeAct STM32G431CBT6](https://www.aliexpress.com/item/1005011867512663.html)
+- [WeAct Mini Debugger STLink V2.1](https://www.aliexpress.com/item/1005005303809188.html)
+- [XH-M802 Stereo Tone Board](https://www.aliexpress.com/item/1005013713566739.html)
+- [XH-A157 PAM8403 Stereo Audio Amplifier](https://www.aliexpress.com/item/1005011851498125.html)
+- [3.5mm Male 3P](https://www.aliexpress.com/item/1005005309889470.html)
+- [8ohm 3W 2.0 Terminal Speaker](https://www.aliexpress.com/item/1005008267342362.html) x2
+- 0.47 uF capacitors for DC blocking x2
+
 ## Hardware
 
 | Part                         | Connection                                                                 |
