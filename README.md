@@ -16,12 +16,14 @@ virsh -c qemu:///system list --all
 
 2. Create /etc/libvirt/jjsynth-usb.xml:
 
+```xml
 <hostdev mode='subsystem' type='usb' managed='yes'>
   <source>
     <vendor id='0x1209'/>
     <product id='0x0001'/>
   </source>
 </hostdev>
+```
 
 3. Create /etc/udev/rules.d/90-jjsynth-vm.rules (keep each rule on one line):
 
@@ -41,12 +43,14 @@ For the ST-Link you need two more files on the host, in the same pattern as the 
 
 1. /etc/libvirt/stlink-usb.xml
 
+```xml
 <hostdev mode='subsystem' type='usb' managed='yes'>
   <source>
     <vendor id='0x0483'/>
     <product id='0x3752'/>
   </source>
 </hostdev>
+```
 
 2. /etc/udev/rules.d/90-stlink-vm.rules (keep each rule on one line)
 
