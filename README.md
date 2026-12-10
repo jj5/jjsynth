@@ -27,8 +27,11 @@ virsh -c qemu:///system list --all
 
 3. Create /etc/udev/rules.d/90-jjsynth-vm.rules (keep each rule on one line):
 
+```udev
 ACTION=="add", SUBSYSTEM=="usb", ENV{DEVTYPE}=="usb_device", ATTR{idVendor}=="1209", ATTR{idProduct}=="0001", RUN+="/usr/bin/virsh -c qemu:///system attach-device myvm /etc/libvirt/jjsynth-usb.xml --live"
 ACTION=="remove", SUBSYSTEM=="usb", ENV{DEVTYPE}=="usb_device", ENV{PRODUCT}=="1209/1/*", RUN+="/usr/bin/virsh -c qemu:///system detach-device myvm /etc/libvirt/jjsynth-usb.xml --live"
+```
+
 The remove rule tidies up when the board disconnects. If libvirt has already removed the device by itself, the command just fails, which does no harm.
 
 4. Reload the rules, then unplug the board and plug it back in:
@@ -54,8 +57,10 @@ For the ST-Link you need two more files on the host, in the same pattern as the 
 
 2. /etc/udev/rules.d/90-stlink-vm.rules (keep each rule on one line)
 
+```udev
 ACTION=="add", SUBSYSTEM=="usb", ENV{DEVTYPE}=="usb_device", ATTR{idVendor}=="0483", ATTR{idProduct}=="3752", RUN+="/usr/bin/virsh -c qemu:///system attach-device myvm /etc/libvirt/stlink-usb.xml --live"
 ACTION=="remove", SUBSYSTEM=="usb", ENV{DEVTYPE}=="usb_device", ENV{PRODUCT}=="483/3752/*", RUN+="/usr/bin/virsh -c qemu:///system detach-device myvm /etc/libvirt/stlink-usb.xml --live"
+```
 
 In the remove rule, the vendor is written 483, not 0483, because udev's PRODUCT field drops leading zeros.
 
