@@ -12,7 +12,9 @@ When the board appears on the host, a udev rule tells libvirt to attach it to th
 
 1. Find the VM's name (I'll call it myvm below; use yours):
 
+```bash
 virsh -c qemu:///system list --all
+```
 
 2. Create /etc/libvirt/jjsynth-usb.xml:
 
@@ -36,9 +38,9 @@ The remove rule tidies up when the board disconnects. If libvirt has already rem
 
 4. Reload the rules, then unplug the board and plug it back in:
 
+```bash
 sudo udevadm control --reload
-
-For the ST-Link, copy both files with vendor 0483 and product 3752. In the remove rule, use ENV{PRODUCT}=="483/3752/*": this field drops leading zeros. You'd also need to untick the ST-Link in the SPICE viewer so it isn't held by both.
+```
 
 ### udev rule for STLink debugger
 
@@ -68,8 +70,9 @@ In the remove rule, the vendor is written 483, not 0483, because udev's PRODUCT 
 
 In the SPICE viewer, untick the ST-Link under File → USB device selection, so SPICE and libvirt don't both try to claim it.
 
-Run sudo udevadm control --reload.
+```bash
+sudo udevadm control --reload.
+```
 
 Unplug the ST-Link and plug it back in.
-Inside the VM, lsusb should then show 0483:3752 STMicroelectronics ST-LINK/V2.1. Let me know when the ST-Link and the board both show up, and I'll check amidi -l for jjsynth and send it some test notes.
-
+Inside the VM, lsusb should then show 0483:3752 STMicroelectronics ST-LINK/V2.1.
