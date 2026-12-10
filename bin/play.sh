@@ -1,7 +1,8 @@
 #!/bin/bash
 
-# ALSA sequencer address, for aplaymidi (see aplaymidi -l)
-SEQ_PORT=40:0
+# ALSA sequencer port, for aplaymidi (see aplaymidi -l); by client name as
+# the client number can change
+SEQ_PORT=jjsynth:0
 
 # Raw MIDI device, for amidi (see amidi -l); looked up by name as the card
 # number changes between plugs
