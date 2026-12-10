@@ -1,6 +1,6 @@
 # jjsynth
 
-A USB midi synth.
+A USB midi synth. This is my solution for the [Crustacean Chirpy Chip Challenge](https://pulham.info/cccc.html).
 
 jjsynth is firmware for a WeAct STM32G431CBU6 core board. Plug it into a computer and it shows up as a
 class-compliant USB MIDI device called "jjsynth" (no driver needed). It plays the MIDI it receives through a
@@ -20,7 +20,7 @@ This is the hardware that we use:
 - [WeAct Mini Debugger STLink V2.1](https://www.aliexpress.com/item/1005005303809188.html)
 - [XH-M802 Stereo Tone Board](https://www.aliexpress.com/item/1005013713566739.html)
 - [XH-A157 PAM8403 Stereo Audio Amplifier](https://www.aliexpress.com/item/1005011851498125.html)
-- [3.5mm Male 3P](https://www.aliexpress.com/item/1005005309889470.html)
+- [3.5mm Male 3P cable](https://www.aliexpress.com/item/1005005309889470.html)
 - [8ohm 3W 2.0 Terminal Speaker](https://www.aliexpress.com/item/1005008267342362.html) x2
 - 0.47 uF capacitors for DC blocking x2
 - USB-C cable x2
