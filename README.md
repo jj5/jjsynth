@@ -18,8 +18,8 @@ bin/play.sh     # play midi/eye-of-the-tiger.mid on the synth
 | ---------------------------- | -------------------------------------------------------------------------- |
 | WeAct STM32G431CBU6          | USB-C to the computer (power and MIDI)                                     |
 | ST-Link/V2.1 "Mini Debugger" | SWDIO, SWCLK, GND to the board's SWD header (flashing and debugging)       |
-| Left audio                   | PA4 (labelled A4), through a coupling capacitor, yellow wire               |
-| Right audio                  | PA5 (labelled A5), through a coupling capacitor, red wire                  |
+| Left audio                   | PA4 (labelled A4), through a 0.47 µF DC blocking capacitor, yellow wire    |
+| Right audio                  | PA5 (labelled A5), through a 0.47 µF DC blocking capacitor, red wire       |
 | XH-M802 tone board           | Between the DAC and the amp (bass, treble, volume)                         |
 | XH-A157 amplifier (PAM8406)  | Powered from its own 5 V supply, ground shared with the board              |
 | LED                          | PC6, on the board                                                          |
@@ -27,6 +27,28 @@ bin/play.sh     # play midi/eye-of-the-tiger.mid on the synth
 
 The LED blinks at 1 Hz until the computer has set up the USB device, then lights while any note is sounding.
 Holding KEY plays a test A440 on the left channel only, which checks the audio path without a computer.
+
+### DC blocking capacitors
+
+```
+PA4 (A4) ──┤├── 0.47 µF ── yellow ──▶ tone board L in
+PA5 (A5) ──┤├── 0.47 µF ── red ─────▶ tone board R in
+G ───────────────────────── black ──▶ tone board ground
+```
+
+The DAC can't output negative voltages, so the audio swings up and down around mid-scale: code 2048, about
+1.65 V. Silence is a steady 1.65 V. A capacitor in series with each channel blocks that constant (DC) voltage
+and passes only the changes, which are the sound, so the tone board and amp get audio centred on 0 V as they
+expect. Without them the 1.65 V would be fed into the tone board's volume control and the amp's input, which
+can cause scratchy pots, a thump at power-on and an off-centre signal that distorts sooner.
+
+A ceramic or film capacitor is best, as they don't care which way round they go. If you use an electrolytic,
+put its + leg towards the STM32, the side with the 1.65 V.
+
+The capacitor and the input it feeds form a high-pass filter that rolls off the lowest notes below
+f = 1 / (2π × R × C), where R is the input's resistance. With 0.47 µF, an input of 10 kΩ or more puts that
+below about 34 Hz, under the lowest notes in the test song. A larger capacitor, such as 1 µF, moves the
+corner lower still.
 
 ## Repository layout
 
@@ -109,7 +131,7 @@ The STM32G431 is an ARM Cortex-M4F running at up to 170 MHz, with 128 KB of flas
                                                                                  │
                            TIM6 ──32 kHz trigger──▶ DAC1 ◀──DMA── buffer ◀── synth_render()
                                                       │                     (DMA interrupt)
-                                                 PA4 / PA5 ──▶ tone board ──▶ amp ──▶ speakers
+                                                 PA4 / PA5 ──▶ 0.47 µF ──▶ tone board ──▶ amp ──▶ speakers
 ```
 
 ### Start-up
