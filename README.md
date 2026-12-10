@@ -263,7 +263,7 @@ read from the debugger:
 
 ## udev rules for libvirt USB integration
 
-In the following replace 'myvm' with the name of the VM.
+In the following replace 'myvm' with the name of the VM. In my environment the VM is 'proviso'.
 
 ### udev rule for jj5 jjsynth
 
