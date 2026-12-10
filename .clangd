@@ -1,0 +1,5 @@
+# 2026-12-11 claude - tusb.h is TinyUSB's public entry point; don't suggest replacing it with its internal headers.
+Diagnostics:
+  Includes:
+    IgnoreHeader:
+      - tusb\.h
