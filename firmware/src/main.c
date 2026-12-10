@@ -15,6 +15,7 @@
 #include "usb.h"
 
 #define TEST_NOTE 69 // A440
+#define TEST_CHANNEL 15 // MIDI channel 16, unused by the test song
 
 static void gpio_init(void) {
 
@@ -66,8 +67,18 @@ static void key_task(void) {
   if (down == was_down) { return; }
   was_down = down;
 
-  if (down) { synth_note_on(0, TEST_NOTE, 100); }
-  else      { synth_note_off(0, TEST_NOTE); }
+  // 2026-12-11 claude - NEW: play on its own channel, panned hard left, so it tests the left speaker only.
+  // Pan is set on every press so a MIDI reset (CC 121) between presses can't undo it.
+  if (down) {
+    synth_control_change(TEST_CHANNEL, 10, 0); // CC 10 pan = 0, hard left
+    synth_note_on(TEST_CHANNEL, TEST_NOTE, 100);
+  }
+  else {
+    synth_note_off(TEST_CHANNEL, TEST_NOTE);
+  }
+  // 2026-12-11 claude - OLD:
+  //if (down) { synth_note_on(0, TEST_NOTE, 100); }
+  //else      { synth_note_off(0, TEST_NOTE); }
 
 }
 
