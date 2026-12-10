@@ -1,2 +1,3 @@
 # jjsynth
-A USB midi synth
+
+A USB midi synth.
