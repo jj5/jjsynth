@@ -23,10 +23,11 @@ trap 'panic' INT
 
 main() {
 
+  local track="${1:-midi/eye-of-the-tiger.mid}"
+
   run aconnect -l
 
-  #run aplaymidi -p "$SEQ_PORT" midi/eye-of-the-tiger-melody.mid;
-  run aplaymidi -p "$SEQ_PORT" midi/eye-of-the-tiger.mid;
+  run aplaymidi -p "$SEQ_PORT" "$track";
 
 }
 
